@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>备忘录</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <h2>分类</h2>
+            <ul id="category-list"></ul>
+            <div class="add-category">
+                <input type="text" id="new-category" placeholder="新建分类...">
+                <button id="add-category-btn">+</button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="header">
+                <h2 id="current-category">全部备忘录</h2>
+                <button id="new-memo-btn">+ 新建备忘录</button>
+            </div>
+
+            <div id="memo-list" class="memo-list"></div>
+
+            <div id="memo-editor" class="memo-editor hidden">
+                <h3>新建备忘录</h3>
+                <select id="memo-category-select">
+                    <option value="">选择分类</option>
+                </select>
+                <input type="text" id="memo-title" placeholder="标题">
+                <textarea id="memo-content" placeholder="内容..." rows="6"></textarea>
+                <div class="editor-actions">
+                    <button id="save-memo-btn">保存</button>
+                    <button id="cancel-memo-btn" class="secondary">取消</button>
+                </div>
+            </div>
+
+            <div id="memo-detail" class="memo-detail hidden">
+                <div class="detail-header">
+                    <button id="back-btn" class="secondary">&larr; 返回</button>
+                    <button id="delete-memo-btn" class="danger">删除</button>
+                </div>
+                <h3 id="detail-title"></h3>
+                <span id="detail-category" class="badge"></span>
+                <span id="detail-time"></span>
+                <p id="detail-content"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
